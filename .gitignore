@@ -1,0 +1,11 @@
+# Nextflow internals
+work/
+.nextflow/
+.nextflow.log*
+
+# Pipeline outputs (large binary data — regenerable by re-running the pipeline)
+results/
+
+# OS/editor junk
+.DS_Store
+*.swp
