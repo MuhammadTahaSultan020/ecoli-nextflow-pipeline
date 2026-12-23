@@ -1,5 +1,9 @@
 # E. coli Variant-Calling Pipeline — Nextflow Rebuild
 
+**Author:** Muhammad Taha Sultan — BS Bioinformatics, Quaid-i-Azam University, Islamabad  
+[Website](https://muhammadtahasultan020.github.io) · [GitHub profile](https://github.com/MuhammadTahaSultan020)
+
+
 A reproducible Nextflow workflow for variant calling in *Escherichia coli*, rebuilt from an original linear bash pipeline into a proper dependency-tracked DAG (Directed Acyclic Graph).
 
 ## Overview
@@ -85,7 +89,7 @@ Outputs are written to results/:
 
 ## Relationship to the Original Pipeline
 
-This project is a direct rebuild of the original ecoli-variant-calling-project repository, which implemented the same logical pipeline as a linear bash script. This version replaces that with a proper workflow-manager implementation, demonstrating pipeline engineering practices (DAG design, channel-based data flow, per-process environment isolation, resumability) on top of the original bioinformatics logic.
+This project is a direct rebuild of the original [-Ecoli-variant-calling](https://github.com/MuhammadTahaSultan020/-Ecoli-variant-calling) repository, which implemented the same logical pipeline as a linear bash script. This version replaces that with a proper workflow-manager implementation, demonstrating pipeline engineering practices (DAG design, channel-based data flow, per-process environment isolation, resumability) on top of the original bioinformatics logic.
 
 ## Known Limitations / Next Steps
 
@@ -93,3 +97,7 @@ This project is a direct rebuild of the original ecoli-variant-calling-project r
 - No aggregated QC report (e.g. MultiQC) yet
 - No resource/executor tuning (process.cpus, retry strategies) configured yet
 - No containerization (Docker/Singularity) - currently Conda-only
+
+---
+
+Part of the bioinformatics portfolio of **Muhammad Taha Sultan** (BS Bioinformatics, Quaid-i-Azam University, Islamabad). More projects: [https://muhammadtahasultan020.github.io](https://muhammadtahasultan020.github.io) · [github.com/MuhammadTahaSultan020](https://github.com/MuhammadTahaSultan020)
