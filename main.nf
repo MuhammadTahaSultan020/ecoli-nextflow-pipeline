@@ -48,7 +48,7 @@ process INDEX {
     path reference
 
     output:
-    path "*", emit: index_files
+    path "*.{amb,ann,bwt,pac,sa,fai}", emit: index_files
 
     script:
     """
@@ -114,9 +114,10 @@ process VARIANT_CALL {
 }
 
 workflow {
-    reads1_ch = Channel.fromPath(params.reads1)
-    reads2_ch = Channel.fromPath(params.reads2)
-    reference_ch = Channel.fromPath(params.reference)
+    if (!params.reads1 || !params.reads2 || !params.reference) error "Usage: nextflow run main.nf --reads1 R1 --reads2 R2 --reference ref.fasta"
+    reads1_ch = Channel.fromPath(params.reads1, checkIfExists: true)
+    reads2_ch = Channel.fromPath(params.reads2, checkIfExists: true)
+    reference_ch = Channel.fromPath(params.reference, checkIfExists: true)
 
     FASTQC(reads1_ch, reads2_ch)
     TRIM(reads1_ch, reads2_ch)
