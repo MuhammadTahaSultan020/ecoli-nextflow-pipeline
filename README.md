@@ -8,7 +8,7 @@ A reproducible Nextflow workflow for variant calling in *Escherichia coli*, rebu
 
 ## Overview
 
-This pipeline takes raw paired-end FASTQ sequencing reads and a reference genome, and produces a filtered VCF of called variants — with quality control, adapter trimming, alignment, and haploid-aware variant calling along the way.
+This pipeline takes raw paired-end FASTQ sequencing reads and a reference genome, and produces a VCF of called variants (variants-only sites; no QUAL/DP filtering is applied) — with quality control, adapter trimming, alignment, and haploid-aware variant calling along the way.
 
 It mirrors an original bash-script pipeline but is re-engineered using Nextflow for:
 
