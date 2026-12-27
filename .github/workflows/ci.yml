@@ -1,0 +1,24 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  smoke-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Install tools and Nextflow
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fastqc fastp bwa samtools bcftools
+          curl -s https://get.nextflow.io | bash
+          sudo mv nextflow /usr/local/bin/
+          nextflow -version
+      - name: Run end-to-end smoke test (synthetic data, 5 planted SNPs)
+        run: bash tests/run_test.sh

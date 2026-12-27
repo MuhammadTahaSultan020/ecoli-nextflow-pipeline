@@ -2,10 +2,13 @@
 work/
 .nextflow/
 .nextflow.log*
+test_results/
 
-# Pipeline outputs (large binary data — regenerable by re-running the pipeline)
+# Pipeline outputs (large binary data — regenerable by re-running the pipeline;
+# the small verified-run evidence is committed under evidence/ instead)
 results/
 
 # OS/editor junk
 .DS_Store
 *.swp
+__pycache__/

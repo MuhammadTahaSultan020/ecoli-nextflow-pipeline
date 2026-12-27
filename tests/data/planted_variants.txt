@@ -1,0 +1,6 @@
+# 1-based positions of planted SNPs in test_reference.fasta
+3001	T>A
+9001	G>T
+15001	A>C
+21001	T>A
+27001	A>C
